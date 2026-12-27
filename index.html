@@ -4,12 +4,62 @@
 <head>
     <meta charset="UTF-8">
     <title>Audio Visualizer</title>
+    <style> 
+        body {
+            background: #f4efe6;
+            color: #1a1a1a;
+            font-family: 'Courier New', monospace;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            margin: 0;
+            gap: 16px;
+        }
+        h1 {
+            margin: 0;
+            font-size: 22px;
+            border-bottom: 2px solid #1a1a1a;
+            padding-bottom: 4px;
+            letter-spacing: 1px;
+        }
+        #trackName {
+            color: #555555;
+            margin: 0;
+            font-size: 14px;
+        }
+
+        canvas{
+            background-color: #1a1a1a;
+            border: 2px solid  #333333;
+            
+            
+
+        }
+
+        .controls {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+            background-color: #ffffff;
+            padding: 10px 16px;
+            border: 2px solid #1a1a1a;
+            
+        }
+    </style>
 </head>
 
 <body>
-    <input type="file" id="file" accept="audio/*">
-    <audio id="audio" controls></audio>
-    <canvas id="canvas" width="800" height="300"></canvas>
+    <h1>sound wave </h1>
+    <p id="trackName"> upload a track to start</p>
+    
+    <div class="controls">
+         <input type="file" id="file" accept="audio/*">
+        <audio id="audio" controls></audio>
+    </div>
+
+    <canvas id="canvas" width="600" height="400"></canvas>
 
     <script>
         const file = document.getElementById("file"); // file uploader
